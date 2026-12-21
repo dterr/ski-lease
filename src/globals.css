@@ -1,0 +1,52 @@
+*{box-sizing:border-box}
+body{margin:0;background-color:#dbeaf7;background-image:linear-gradient(90deg,#fff4 1px,transparent 1px),linear-gradient(#fff4 1px,transparent 1px);background-size:16px 16px;color:#192c42;font:16px/1.45 Arial,sans-serif}
+main{width:min(900px,96%);margin:26px auto;background:white;border:2px solid #173961;box-shadow:4px 4px #7895b3}
+header{background:#a8dcfc url(./tahoe.svg) center/100% 100% no-repeat;aspect-ratio:480/104;padding:3.6% 0 0 13%;color:#102f57;text-shadow:2px 2px white}
+h1{font:bold italic clamp(24px,6vw,60px)/1 Georgia;margin:0 0 6px;letter-spacing:-.04em;text-shadow:2px 2px white,3px 3px #7393ae}
+header b{font:bold clamp(12px,2vw,18px) Verdana;letter-spacing:.03em}
+.dates{text-align:center;color:white;background:#163c69;font:bold 16px Verdana;padding:8px}
+nav{display:flex;background:#afc8e0;padding:10px 12px 0;gap:5px;border-bottom:1px solid #466482}
+button,input,select{font:bold 15px Arial;padding:8px 15px;border:2px outset #edf6ff;background:#d4e6f8;color:#123e74;cursor:pointer}
+nav button{flex:1;border-bottom:0;text-decoration:underline}
+nav button[aria-pressed=true]{background:white;text-decoration:none;color:#152f50;position:relative;top:1px}
+button:hover{background:#fff4ba}
+section{padding:18px 32px}
+h2{font:bold 29px Georgia;color:#193f70;margin:0;border-bottom:2px solid #82a5ca;padding-bottom:6px}
+article{display:flex;gap:18px;padding:13px 5px;border-bottom:1px dashed #91acc6;align-items:center}
+span{font-size:30px;min-width:44px;text-align:center}
+strong{color:#173f73;font-size:17px}
+aside{text-align:center;margin-top:16px}
+aside button,form button{background:#ffdc79;border-color:#ffea99;color:#182f4e}
+form{display:flex;gap:10px;align-items:end;flex-wrap:wrap}
+label{font-weight:bold}
+input,select{display:block;background:white;border-style:inset;font-weight:400;max-width:100%}
+table{border-collapse:collapse;width:100%;overflow-wrap:anywhere}
+th,td{border:1px solid #86a6c6;padding:6px;text-align:left}
+th,tr:nth-child(even){background:#e3effb}
+@media(max-width:600px){main{margin:8px auto}section{padding:14px}nav{padding:6px 3px 0;gap:2px}nav button{padding:9px 2px;font-size:14px}article{gap:8px;align-items:start}span{font-size:22px;min-width:29px}.dates{font-size:13px}header{padding-top:2%}h1{margin:0}header b{background:#d8f0ffcf}td{font-size:14px}}
+.week{border:1px solid #86a6c6;margin:16px 0}
+.week h3{background:#e3effb;margin:0;padding:7px 12px;font-size:17px}
+.week li{padding:4px;border-bottom:1px dotted #afc8e0;overflow-wrap:anywhere}
+.week ol{margin:5px 14px 8px 42px;padding:0}
+.week em{color:#476183}
+.week form{padding:8px 12px 12px}
+.week input{flex:1;min-width:110px}
+.details{margin-top:22px}
+.rate{padding:9px 10px;background:#fff3c8;border:1px solid #d1b255;margin-top:12px}
+.hint{margin:9px 0}
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:#799abc;border:1px solid #799abc;text-align:center}
+.calendar b{color:white;background:#193f70;padding:4px 0;font-size:14px}
+.calendar button{background:#f6faff;color:#153a60;padding:0;min-height:39px;border:0;font-size:16px}
+.calendar button.chosen{background:#c6e1fe}
+.calendar button.preview{background:#ffebaa;color:#152e50}
+.calendar button.picked{background:#1b5088;color:white;box-shadow:inset 0 0 0 2px #102e52}
+.calendar button.picked.preview{background:#ffda70;color:#142d50}
+.calendar button:focus-visible{outline:3px solid #bb4a00;outline-offset:-3px}
+.selectedDate{font-weight:bold;padding:5px 12px;background:#193f70;color:white}
+.week ol{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;list-style-position:inside;margin:6px}
+.week li{background:#f0f6fc;border:1px solid #bed2e6;padding:7px}
+.week li button{padding:3px;font-size:14px}
+[role=status]:not(:empty){margin-top:10px;font-weight:bold}
+@media(max-width:620px){.calendar button{font-size:14px;line-height:1.1;min-height:42px}.week ol{grid-template-columns:repeat(2,minmax(0,1fr))}.rate strong{display:block}.hint{font-size:15px}h2{font-size:24px}}
+header h1{font-size:clamp(20px,5.4vw,51px)}
+.payment{display:block;margin:5px 0}form small{flex-basis:100%;font-size:14px}
