@@ -30,7 +30,7 @@ export default function Page(){
  localStorage.tahoe27=JSON.stringify(data.id?mine.filter(x=>x.id!==data.id):[...mine,{...data,id}])
  if(!data.id&&data.name&&id){
  const week=weeks.find(w=>w.arrival===data.arrival)!
- const url=venmoLink(data.name,week.label,week.price)
+ const url=venmoLink(data.name,week.label,290)
  S('Signup saved. Review and confirm your payment in Venmo.')
  window.location.assign(url)
 }
@@ -72,11 +72,11 @@ await refresh();S(data.id?'Stay removed.':'Signup saved. Confirm your payment in
  <ol>{Array.from({length:5},(_,i)=>{
  const guest=guests[i]
  const own=guest&&mine.find(x=>x.arrival===arrival&&x.name===guest.name)
- return <li key={i}>{guest?.name||<em>Open</em>} {own&&<><a className="payment" href={venmoLink(own.name,label,price)}>Venmo ${price}</a><button disabled={busy} onClick={()=>confirm('Cancel this week?')&&save({id:own.id})}>Cancel stay</button></>}</li>
+ return <li key={i}>{guest?.name||<em>Open</em>} {own&&<><a className="payment" href={venmoLink(own.name,label,290)}>Venmo $290</a><button disabled={busy} onClick={()=>confirm('Cancel this week?')&&save({id:own.id})}>Cancel stay</button></>}</li>
  })}</ol>
  {guests.length<5&&<form onSubmit={e=>{e.preventDefault();const form=e.currentTarget;const name=String(new FormData(form).get('guest')).trim();if(name){save({name,arrival,departure});form.reset()}}}>
  <input name="guest" aria-label={'Name for '+label} placeholder="Your name" required pattern=".*\S.*" maxLength={50}/>
- <button disabled={busy}>Sign up &amp; open Venmo</button><small>Review the ${price} payment to @dterrones in Venmo. Your name and week will be in the note.</small></form>}
+ <button disabled={busy}>Sign up &amp; open Venmo</button><small>Review the $290 payment to @dterrones in Venmo. Your name and week will be in the note. {price>290&&'The $350 MLK rate leaves $60 due after this payment.'}</small></form>}
  </div>
  }</>}
  </section></main>
