@@ -7,11 +7,11 @@ const endpoint=typeof window!=='undefined' && window.location.hostname==='dterr.
 import {weeks} from './weeks'
 type Stay={name:string,arrival:number,departure:number,id?:string}
 const rules=[
- ['🏠','Take extra care of the house','This is a ski lease at my manager’s house. We’re getting a below-market rate, so please treat the place with extra care and clean up after yourself.'],
- ['🌙','Quiet after 9 PM','No noise after 9 PM, inside or outside. Please keep it quiet for the neighbors.'],
- ['🔧','Report anything that breaks','We’re responsible for anything we break. If something gets damaged, let me know right away.'],
- ['💡','Keep utility use down','We pay for utilities. Turn off lights and appliances when you’re done using them.'],
- ['♨️','Turn off the hot tub jets and lights','Always turn them off when you get out. Set the tub to Eco mode between uses or Sleep mode for longer breaks.']]
+ ['favicon','Take extra care of the house','This is a ski lease at my manager’s house. We’re getting a below-market rate, so please treat the place with extra care and clean up after yourself.'],
+ ['moon','Quiet after 9 PM','No noise after 9 PM, inside or outside. Please keep it quiet for the neighbors.'],
+ ['wrench','Report anything that breaks','We’re responsible for anything we break. If something gets damaged, let me know right away.'],
+ ['bulb','Keep utility use down','We pay for utilities. Turn off lights and appliances when you’re done using them.'],
+ ['tub','Turn off the hot tub jets and lights','Always turn them off when you get out. Set the tub to Eco mode between uses or Sleep mode for longer breaks.']]
 export default function Page(){
  const [tab,T]=useState(0),[rows,R]=useState<Stay[]>([]),[mine,M]=useState<Stay[]>([]),[msg,S]=useState(''),[busy,B]=useState(false),[loaded,L]=useState(false)
  async function refresh(){
@@ -44,13 +44,13 @@ await refresh();S(data.id?'Stay removed.':'Signup saved. Confirm your payment in
  const {arrival,departure,label,price}=weeks[selected]
  const guests=rows.filter(x=>x.arrival===arrival)
  const dateLabel=(d:number)=>new Date(Date.UTC(2026,11,27+d)).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'})
- return <main><header><h1>Papa Pear Ski Lease</h1><b>South Lake Tahoe, CA</b></header>
- <div className="dates">❄　Dec 27, 2026 – Jan 30, 2027　❄</div>
+ return <main><header><h1>Dominic Ski Lodge</h1><b>South Lake Tahoe, CA</b></header>
+ <div className="dates"><img src="./snow.png" width="16" height="16" alt=""/>　Dec 27, 2026 – Jan 30, 2027　<img src="./snow.png" width="16" height="16" alt=""/></div>
  <nav>{tabs.map((x,i)=><button key={x} aria-pressed={tab===i} onClick={()=>T(i)}>{x}</button>)}</nav>
  <section><h2>{tab===0?'House Details':'Occupancy & Signup'}</h2>
  {tab===0?<><a className="snapshot" href="./house.jpg" target="_blank" rel="noopener" aria-label="View a larger photo of the house"><img src="./house.jpg" width="480" height="320" alt="The teal South Lake Tahoe A-frame among pine trees"/></a><h3>South Lake Tahoe A-frame</h3><p>The house backs onto a meadow near Bijou Community Park. Heavenly is about an 8-minute drive away and Kirkwood is about 40 minutes away in good conditions.</p>
  <p><b>Sleeping arrangements</b><br/>Up to 5 guests, 3 bedrooms and 2 bathrooms. The listing shows a king, a queen and a bunk bed. There’s also a crib.</p>
- <p><b>At the house</b><br/>Kitchen, Wi-Fi, standing desk, 120-inch projector, fenced yard and private hot tub. Parking is available on site. Garage EV charging is billed separately.</p><a href="https://www.airbnb.com/rooms/925486191639410528">See house photos and details on Airbnb</a><h2 className="details">Ground Rules</h2>{rules.map(([icon,title,info])=><article key={title}><span aria-hidden>{icon}</span><div><strong>{title}</strong><br/>{info}</div></article>)}<aside><button onClick={()=>T(1)}>Sign up for a week</button></aside></>:
+ <p><b>At the house</b><br/>Kitchen, Wi-Fi, standing desk, 120-inch projector, fenced yard and private hot tub. Parking is available on site. Garage EV charging is billed separately.</p><a href="https://www.airbnb.com/rooms/925486191639410528">See house photos and details on Airbnb</a><h2 className="details">Ground Rules</h2>{rules.map(([icon,title,info])=><article key={title}><img className="rule-icon" src={"./"+icon+".png"} width="32" height="32" alt=""/><div><strong>{title}</strong><br/>{info}</div></article>)}<aside><button onClick={()=>T(1)}>Sign up for a week</button></aside></>:
  <><div className="rate"><strong>$290 per person per week</strong> · <strong>$350 for MLK week</strong> · 5 spots each</div>
  <p className="hint">Select a date to see who’s staying Sunday through Saturday. MLK week runs Jan 10–18, including Monday. The next stay runs Jan 19–23. Final checkout is Jan 30.</p>
  <div className="calendar" aria-label="December 2026 and January 2027" onPointerLeave={()=>setHover(null)}>

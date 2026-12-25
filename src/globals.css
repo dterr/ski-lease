@@ -13,7 +13,7 @@ button:hover{background:#fff4ba}
 section{padding:18px 32px}
 h2{font:bold 29px Georgia;color:#193f70;margin:0;border-bottom:2px solid #82a5ca;padding-bottom:6px}
 article{display:flex;gap:18px;padding:13px 5px;border-bottom:1px dashed #91acc6;align-items:center}
-span{font-size:30px;min-width:44px;text-align:center}
+.rule-icon,.dates img{image-rendering:pixelated;vertical-align:middle}.rule-icon{margin:0 6px;flex:none}
 strong{color:#173f73;font-size:17px}
 aside{text-align:center;margin-top:16px}
 aside button,form button{background:#ffdc79;border-color:#ffea99;color:#182f4e}
@@ -23,7 +23,7 @@ input,select{display:block;background:white;border-style:inset;font-weight:400;m
 table{border-collapse:collapse;width:100%;overflow-wrap:anywhere}
 th,td{border:1px solid #86a6c6;padding:6px;text-align:left}
 th,tr:nth-child(even){background:#e3effb}
-@media(max-width:600px){main{margin:8px auto}section{padding:14px}nav{padding:6px 3px 0;gap:2px}nav button{padding:9px 2px;font-size:14px}article{gap:8px;align-items:start}span{font-size:22px;min-width:29px}.dates{font-size:13px}header{padding-top:2%}h1{margin:0}header b{background:#d8f0ffcf}td{font-size:14px}}
+@media(max-width:600px){main{margin:8px auto}section{padding:14px}nav{padding:6px 3px 0;gap:2px}nav button{padding:9px 2px;font-size:14px}article{gap:8px;align-items:start}.rule-icon{margin:0}.dates{font-size:13px}header{padding-top:2%}h1{margin:0}header b{background:#d8f0ffcf}td{font-size:14px}}
 .week{border:1px solid #86a6c6;margin:16px 0}
 .week h3{background:#e3effb;margin:0;padding:7px 12px;font-size:17px}
 .week li{padding:4px;border-bottom:1px dotted #afc8e0;overflow-wrap:anywhere}
