@@ -76,7 +76,7 @@ await refresh();S(data.id?'Stay removed.':'Signup saved. Confirm your payment in
  <ol>{Array.from({length:5},(_,i)=>{
  const guest=guests[i]
  const own=guest&&mine.find(x=>x.arrival===arrival&&x.name===guest.name)
- return <li key={i}>{guest?.name||<em>Open</em>}{i===4&&<em> (shares a bed)</em>} {own&&<><a className="payment" href={venmoLink(own.name,label,price)}>Venmo ${price}</a><button disabled={busy} onClick={()=>confirm('Cancel this week?')&&save({id:own.id})}>Cancel stay</button></>}</li>
+ return <li key={i}>{guest?.name||<em>Open</em>} {own&&<><a className="payment" href={venmoLink(own.name,label,price)}>Venmo ${price}</a><button disabled={busy} onClick={()=>confirm('Cancel this week?')&&save({id:own.id})}>Cancel stay</button></>}</li>
  })}</ol>
  {guests.length<5&&<form onSubmit={e=>{e.preventDefault();const form=e.currentTarget;const name=String(new FormData(form).get('guest')).trim();if(name){save({name,arrival,departure});form.reset()}}}>
  <input name="guest" aria-label={'Name for '+label} placeholder="Your name" required pattern=".*\S.*" maxLength={50}/>
