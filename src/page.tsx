@@ -30,7 +30,7 @@ export default function Page(){
  localStorage.tahoe27=JSON.stringify(data.id?mine.filter(x=>x.id!==data.id):[...mine,{...data,id}])
  if(!data.id&&data.name&&id){
  const week=weeks.find(w=>w.arrival===data.arrival)!
- const url=venmoLink(data.name,week.label,290)
+ const url=venmoLink(data.name,week.label,week.price)
  S('Signup saved. Review and confirm your payment in Venmo.')
  window.location.assign(url)
 }
@@ -43,6 +43,10 @@ await refresh();S(data.id?'Stay removed.':'Signup saved. Confirm your payment in
  const selected=weekFor(day)
  const {arrival,departure,label,price}=weeks[selected]
  const guests=rows.filter(x=>x.arrival===arrival)
+ if(arrival===7){
+ const ethan=guests.findIndex(guest=>guest.name.toLowerCase()==='ethan')
+ if(ethan>1)guests.splice(1,0,guests.splice(ethan,1)[0])
+ }
  const dateLabel=(d:number)=>new Date(Date.UTC(2026,11,27+d)).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'})
  return <main><header><h1>Dominic Ski Lodge</h1><b>South Lake Tahoe, CA</b></header>
  <div className="dates"><img src="./snow.png" width="16" height="16" alt=""/>　Dec 27, 2026 – Jan 30, 2027　<img src="./snow.png" width="16" height="16" alt=""/></div>
@@ -51,7 +55,7 @@ await refresh();S(data.id?'Stay removed.':'Signup saved. Confirm your payment in
  {tab===0?<><a className="snapshot" href="./house.jpg" target="_blank" rel="noopener" aria-label="View a larger photo of the house"><img src="./house.jpg" width="480" height="320" alt="The teal South Lake Tahoe A-frame among pine trees"/></a><h3>South Lake Tahoe A-frame</h3><p>The house backs onto a meadow near Bijou Community Park. Heavenly is about an 8-minute drive away and Kirkwood is about 40 minutes away in good conditions.</p>
  <p><b>Sleeping arrangements</b><br/>Up to 5 guests, 3 bedrooms and 2 bathrooms. The listing shows a king, a queen and a bunk bed. There’s also a crib.</p>
  <p><b>At the house</b><br/>Kitchen, Wi-Fi, standing desk, 120-inch projector, fenced yard and private hot tub. Parking is available on site. Garage EV charging is billed separately.</p><a href="https://www.airbnb.com/rooms/925486191639410528">See house photos and details on Airbnb</a><h2 className="details">Ground Rules</h2>{rules.map(([icon,title,info])=><article key={title}><img className="rule-icon" src={"./"+icon+".png"} width="32" height="32" alt=""/><div><strong>{title}</strong><br/>{info}</div></article>)}<aside><button onClick={()=>T(1)}>Sign up for a week</button></aside></>:
- <><div className="rate"><strong>$290 per person per week</strong> · <strong>$350 for MLK week</strong> · 5 spots each</div>
+ <><div className="rate"><strong>$290 per person per week</strong> · <strong>$350 for MLK week</strong> · 5 spots each<br/><em>If you take the 5th spot, you’ll share a bed.</em></div>
  <p className="hint">Select a date to see who’s staying Sunday through Saturday. MLK week runs Jan 10–18, including Monday. The next stay runs Jan 19–23. Final checkout is Jan 30.</p>
  <div className="calendar" aria-label="December 2026 and January 2027" onPointerLeave={()=>setHover(null)}>
  {['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=><b key={d}>{d}</b>)}
@@ -72,11 +76,11 @@ await refresh();S(data.id?'Stay removed.':'Signup saved. Confirm your payment in
  <ol>{Array.from({length:5},(_,i)=>{
  const guest=guests[i]
  const own=guest&&mine.find(x=>x.arrival===arrival&&x.name===guest.name)
- return <li key={i}>{guest?.name||<em>Open</em>} {own&&<><a className="payment" href={venmoLink(own.name,label,290)}>Venmo $290</a><button disabled={busy} onClick={()=>confirm('Cancel this week?')&&save({id:own.id})}>Cancel stay</button></>}</li>
+ return <li key={i}>{guest?.name||<em>Open</em>}{i===4&&<em> (shares a bed)</em>} {own&&<><a className="payment" href={venmoLink(own.name,label,price)}>Venmo ${price}</a><button disabled={busy} onClick={()=>confirm('Cancel this week?')&&save({id:own.id})}>Cancel stay</button></>}</li>
  })}</ol>
  {guests.length<5&&<form onSubmit={e=>{e.preventDefault();const form=e.currentTarget;const name=String(new FormData(form).get('guest')).trim();if(name){save({name,arrival,departure});form.reset()}}}>
  <input name="guest" aria-label={'Name for '+label} placeholder="Your name" required pattern=".*\S.*" maxLength={50}/>
- <button disabled={busy}>Sign up &amp; open Venmo</button><small>Review the $290 payment to @dterrones in Venmo. Your name and week will be in the note. {price>290&&'The $350 MLK rate leaves $60 due after this payment.'}</small></form>}
+ <button disabled={busy}>Sign up &amp; open Venmo</button><small>Review the ${price} payment to @dterrones in Venmo. Your name and week will be in the note.</small></form>}
  </div>
  }</>}
  </section></main>
