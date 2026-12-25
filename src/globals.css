@@ -31,7 +31,7 @@ th,tr:nth-child(even){background:#e3effb}
 .week em{color:#476183}
 .week form{padding:8px 12px 12px}
 .week input{flex:1;min-width:110px}
-.details{margin-top:22px}
+.details{clear:both;margin-top:22px}
 .rate{padding:9px 10px;background:#fff3c8;border:1px solid #d1b255;margin-top:12px}
 .hint{margin:9px 0}
 .calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:#799abc;border:1px solid #799abc;text-align:center}

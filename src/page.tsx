@@ -1,6 +1,6 @@
 'use client'
 import {useEffect,useState} from 'react'
-const tabs=['Ground Rules & House Details','Occupancy & Signup']
+const tabs=['House Details & Ground Rules','Occupancy & Signup']
 import {venmoLink} from './payment'
 const endpoint=typeof window!=='undefined' && window.location.hostname==='dterr.github.io'
  ? 'https://tahoe-ski-lease-2627.olivesalamander1024.chatgpt.site/stays' : '/stays'
@@ -47,10 +47,10 @@ await refresh();S(data.id?'Stay removed.':'Signup saved. Confirm your payment in
  return <main><header><h1>Papa Pear Ski Lease</h1><b>South Lake Tahoe, CA</b></header>
  <div className="dates">❄　Dec 27, 2026 – Jan 30, 2027　❄</div>
  <nav>{tabs.map((x,i)=><button key={x} aria-pressed={tab===i} onClick={()=>T(i)}>{x}</button>)}</nav>
- <section><h2>{tab===0?'Ground Rules':'Occupancy & Signup'}</h2>
- {tab===0?<>{rules.map(([icon,title,info])=><article key={title}><span aria-hidden>{icon}</span><div><strong>{title}</strong><br/>{info}</div></article>)}<h2 className="details">House Details</h2><a className="snapshot" href="./house.jpg" target="_blank" rel="noopener" aria-label="View a larger photo of the house"><img src="./house.jpg" width="480" height="320" alt="The teal South Lake Tahoe A-frame among pine trees"/></a><h3>South Lake Tahoe A-frame</h3><p>The house backs onto a meadow near Bijou Community Park. Heavenly is about an 8-minute drive away and Kirkwood is about 40 minutes away in good conditions.</p>
+ <section><h2>{tab===0?'House Details':'Occupancy & Signup'}</h2>
+ {tab===0?<><a className="snapshot" href="./house.jpg" target="_blank" rel="noopener" aria-label="View a larger photo of the house"><img src="./house.jpg" width="480" height="320" alt="The teal South Lake Tahoe A-frame among pine trees"/></a><h3>South Lake Tahoe A-frame</h3><p>The house backs onto a meadow near Bijou Community Park. Heavenly is about an 8-minute drive away and Kirkwood is about 40 minutes away in good conditions.</p>
  <p><b>Sleeping arrangements</b><br/>Up to 5 guests, 3 bedrooms and 2 bathrooms. The listing shows a king, a queen and a bunk bed. There’s also a crib.</p>
- <p><b>At the house</b><br/>Kitchen, Wi-Fi, standing desk, 120-inch projector, fenced yard and private hot tub. Parking is available on site. Garage EV charging is billed separately.</p><a href="https://www.airbnb.com/rooms/925486191639410528">See house photos and details on Airbnb</a><aside><button onClick={()=>T(1)}>Sign up for a week</button></aside></>:
+ <p><b>At the house</b><br/>Kitchen, Wi-Fi, standing desk, 120-inch projector, fenced yard and private hot tub. Parking is available on site. Garage EV charging is billed separately.</p><a href="https://www.airbnb.com/rooms/925486191639410528">See house photos and details on Airbnb</a><h2 className="details">Ground Rules</h2>{rules.map(([icon,title,info])=><article key={title}><span aria-hidden>{icon}</span><div><strong>{title}</strong><br/>{info}</div></article>)}<aside><button onClick={()=>T(1)}>Sign up for a week</button></aside></>:
  <><div className="rate"><strong>$290 per person per week</strong> · <strong>$350 for MLK week</strong> · 5 spots each</div>
  <p className="hint">Select a date to see who’s staying Sunday through Saturday. MLK week runs Jan 10–18, including Monday. The next stay runs Jan 19–23. Final checkout is Jan 30.</p>
  <div className="calendar" aria-label="December 2026 and January 2027" onPointerLeave={()=>setHover(null)}>
